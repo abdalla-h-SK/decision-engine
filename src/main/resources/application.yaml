@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: rule-engine
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/rule_engine?createDatabaseIfNotExist=true
+    username: root
+    password: boody
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+server:
+  port: 8080
