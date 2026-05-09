@@ -63,8 +63,7 @@ mvn spring-boot:run
 
 The server starts at **`http://localhost:8080`**.
 
-You can also browse the in-memory database at **`http://localhost:8080/h2-console`**  
-_(JDBC URL: `jdbc:h2:mem:decisiondb`, username: `sa`, no password)_
+_(JDBC URL: `jdbc:mysql://localhost:3306/rule_engine`)_
 
 ---
 
@@ -287,13 +286,12 @@ Send the same body format as the create request with updated values.
 
 ## ⚙️ Configuration
 
-Located in `src/main/resources/application.properties`:
+Located in `src/main/resources/application.yaml`:
 
 | Property | Value | Description |
-|----------|-------|-------------|
+|----------|-------|----------|
 | `server.port` | `8080` | Server port |
-| `spring.datasource.url` | `jdbc:h2:mem:decisiondb` | In-memory H2 DB |
-| `spring.h2.console.enabled` | `true` | H2 browser console |
+| `spring.datasource.url` | `jdbc:mysql://localhost:3306/rule_engine` | Mysql Db |
 | `spring.jpa.show-sql` | `true` | Logs SQL queries |
 
 ---
@@ -309,14 +307,14 @@ Located in `src/main/resources/application.properties`:
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Spring Boot 3.2 |
-| Language | Java 17 |
-| Database | H2 (in-memory) |
+| Layer | Technology                  |
+|-------|-----------------------------|
+| Framework | Spring Boot 3.2             |
+| Language | Java 17                     |
+| Database | Mysql                       |
 | ORM | Spring Data JPA / Hibernate |
-| JSON | Jackson |
-| Build | Maven |
+| JSON | Jackson                     |
+| Build | Maven                       |
 
 ---
 
